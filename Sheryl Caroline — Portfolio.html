@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheryl Caroline — Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+dialog{max-width:44rem;width:calc(100% - 2rem);border-radius:1rem;padding:0;background:transparent}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.card{border:1px solid #e7e5e4;border-radius:1rem;background:#fff}
+@media (prefers-color-scheme:dark){.card{border-color:#292524;background:#1c1917}}
+.btn{border:1px solid #d6d3d1;border-radius:9999px;padding:.35rem .9rem;font-size:.85rem;font-weight:500;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{border-color:#44403c}}
+.pri{background:#0f766e;color:#fff;border-color:#0f766e}
+</style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-200">
+
+<header class="max-w-5xl mx-auto px-5 pt-12 pb-8 flex flex-row-reverse justify-end gap-5 sm:gap-7 items-start">
+  <div>
+    <p class="text-sm font-medium text-teal-700 dark:text-teal-400">Accounting &amp; Data Analytics · CUHK-Shenzhen · Class of 2028</p>
+    <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight">Hi, I’m Sheryl.</h1>
+    <p class="mt-3 text-stone-600 dark:text-stone-400">I’m studying accounting and data analytics, and I’m happiest when I’m building a model one day and running a campus event the next. I speak English, Mandarin, and Indonesian, and I’m looking for a Summer 2027 internship in business or data analytics, corporate finance, or marketing and operations.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="#contact" class="btn pri">Available from May 22, 2027</a>
+      <a href="#work" class="btn">See my work</a>
+    </div>
+  </div>
+  <div class="shrink-0 text-center">
+    <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-stone-200 dark:bg-stone-800 flex items-center justify-center">
+      <img id="photo" src="./assets/profile.jpg" alt="Portrait of Sheryl Caroline" class="w-full h-full object-cover" onerror="this.style.display='none';document.getElementById('ph').style.display='block'">
+      <span id="ph" style="display:none" class="text-3xl font-bold text-stone-400">SC</span>
+    </div>
+    <label class="text-xs underline cursor-pointer mt-2 inline-block text-stone-500">Change photo<input type="file" accept="image/*" class="hidden" id="photoIn"></label>
+  </div>
+</header>
+
+<section class="max-w-5xl mx-auto px-5 pb-8 grid sm:grid-cols-3 gap-4">
+  <div class="card p-4"><h3 class="font-semibold">Data &amp; Finance</h3><p class="text-sm mt-1 text-stone-600 dark:text-stone-400">SQL, advanced Excel, BI dashboards, financial modeling and valuation (NPV, WACC), cost and risk accounting, and econometrics from ECO3121.</p></div>
+  <div class="card p-4"><h3 class="font-semibold">Strategy &amp; Marketing</h3><p class="text-sm mt-1 text-stone-600 dark:text-stone-400">Campaign ideas, business cases, and pitches that tie a creative idea back to the numbers.</p></div>
+  <div class="card p-4"><h3 class="font-semibold">Leadership &amp; Ops</h3><p class="text-sm mt-1 text-stone-600 dark:text-stone-400">Leading a team of 10+, event logistics, procurement, and making calm decisions when plans fall apart.</p></div>
+</section>
+
+<main id="work" class="max-w-5xl mx-auto px-5 pb-12">
+  <h2 class="text-2xl font-bold">My work</h2>
+  <p class="mt-1 text-stone-600 dark:text-stone-400">Projects I’ve learned the most from. Open any card for the full story.</p>
+  <div id="tabs" class="mt-4 flex flex-wrap gap-2"></div>
+  <div id="grid" class="mt-6 grid sm:grid-cols-2 gap-5"></div>
+
+  <div id="isa" class="mt-12">
+    <h2 class="text-2xl font-bold">Leading the Activity Dept at ISA</h2>
+    <p class="mt-1 text-stone-600 dark:text-stone-400">Since September 2026 I’ve chaired the Activity Department of the CUHK-Shenzhen International Students’ Association. I lead a team of 10+ and built our multi-stage recruitment rubric myself. These are the four events that have defined it so far.</p>
+    <div id="events" class="mt-6 space-y-8"></div>
+  </div>
+</main>
+
+<footer id="contact" class="border-t border-stone-200 dark:border-stone-800">
+  <div class="max-w-5xl mx-auto px-5 py-10">
+    <h2 class="text-2xl font-bold">Let’s talk about Summer 2027</h2>
+    <p class="mt-2 text-stone-600 dark:text-stone-400">I’m available from May 22, 2027 and would love to hear about analytics, finance, or marketing and operations roles.</p>
+    <p class="mt-3 text-sm">Email: <span class="font-mono">your.email@link.cuhk.edu.cn</span> · LinkedIn: <span class="font-mono">linkedin.com/in/your-handle</span></p>
+  </div>
+</footer>
+
+<dialog id="pdfm"><div class="card p-5 max-h-[90vh] overflow-y-auto">
+  <div class="flex justify-between gap-3"><h3 id="pdft" class="font-bold"></h3><button class="text-2xl leading-none" onclick="pdfm.close()" aria-label="Close">×</button></div>
+  <p id="pdfn" class="text-xs text-stone-500 mt-1"></p>
+  <iframe id="pdff" class="w-full h-[55vh] mt-3 rounded-lg border border-stone-200 dark:border-stone-700 bg-white" title="Project PDF"></iframe>
+  <label class="btn inline-block mt-3">Open a PDF from my computer<input id="pdfIn" type="file" accept=".pdf,application/pdf" class="hidden"></label>
+</div></dialog>
+
+<dialog id="cs"><div class="card p-6 max-h-[88vh] overflow-y-auto">
+  <div class="flex justify-between gap-3"><div><p id="cm" class="text-sm text-teal-700 dark:text-teal-400"></p><h3 id="ct" class="text-xl font-bold mt-1"></h3></div><button class="text-2xl leading-none" onclick="cs.close()" aria-label="Close">×</button></div>
+  <div id="cb" class="mt-4 space-y-4 text-sm leading-relaxed"></div>
+</div></dialog>
+
+<dialog id="lb"><div class="relative"><img id="lbi" alt="" class="w-full max-h-[85vh] object-contain rounded-xl bg-black"><button class="absolute top-2 right-3 text-3xl text-white" onclick="lb.close()" aria-label="Close">×</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const P=[
+{t:"Sales Performance Dashboard",o:"Bank Muamalat × Rakamin Academy · BI Analyst Virtual Internship",d:"Jul–Sep 2026",c:["Data & Finance"],tags:["SQL","Excel","Dashboard"],pdf:"bank-muamalat-dashboard.pdf",
+s:"I turned four separate tables into one clear view of sales.",
+ch:"The data lived in four different tables (customers, products, orders, categories), so nobody could easily see how revenue, categories, and regions were doing. I wanted to build the one page a busy executive would actually open.",
+pr:"I joined the tables in SQL to create a master transaction_detail table, then modeled revenue, category, and regional KPIs in Excel. Most of my time went into deciding what an executive would want to see first, and cutting everything else.",
+im:"An executive Sales Performance Dashboard that put revenue, category, and regional KPIs in one place."},
+{t:"Xiaomi’s EV Bet: Is It Changing the Profit Picture?",o:"ACT3311 · Financial & Corporate Accounting",d:"Fall 2026",c:["Data & Finance"],tags:["Segment analysis","Margins","Operating leverage"],pdf:"act3311-xiaomi-ev.pdf",
+s:"I looked past the headlines to see whether EVs are really changing Xiaomi’s margins.",
+ch:"Everyone talks about Xiaomi’s EV growth, but growth isn’t the same as profit. I wanted to know what the segment numbers actually say for 2025–2026.",
+pr:"I looked at the segment revenue mix, followed the gross margin turning point, and dug into R&D and bill-of-materials costs to understand how operating leverage might build as volume grows.",
+im:"A clear accounting story connecting revenue mix, margin shift, cost drivers, and operating leverage in Xiaomi’s EV and smart innovation segment."},
+{t:"Should Luckin Open on Our Campus?",o:"FIN2010 · Quantitative Investment Analysis",d:"Apr–May 2025",c:["Data & Finance"],tags:["NPV","WACC","Excel forecasting"],pdf:"fin2010-luckin.pdf",
+s:"A feasibility study for a coffee shop I’d honestly love to see on campus.",
+ch:"Would a Luckin on the CUHK-Shenzhen campus really create value once you account for costs and the cost of capital?",
+pr:"I built Excel forecasts and an operating budget, then valued the plan with NPV using a WACC I estimated. I finished by suggesting the KPIs to track after launch.",
+im:"A full NPV/WACC valuation model with a budget and KPI-tracking recommendations to support a go or no-go call."},
+{t:"lulu LOOP: My Lululemon Case Competition Pitch",o:"Lululemon Business Case Competition",d:"Nov 2026",c:["Strategy & Marketing","Data & Finance"],tags:["Business case","Pitch","AI"],pdf:"lulu-loop-pitch.pdf",
+s:"Three connected ideas aimed at $156M in extra profit.",
+ch:"Lululemon already makes $10.4B in revenue with a 56.6% gross margin (FY2025). Growing from there without cheapening the brand is the hard part.",
+pr:"I started from the FY2025 numbers and built three engines that feed each other: MOVE (gamified fitness), UNLOCKED (tiered rewards), and FIT (AI sizing and styling to reduce returns). Then I wrote the pitch deck and a 3-minute video script.",
+im:"A pitch deck and video script targeting $156M in incremental profit, with each engine tied to a specific source of that profit."},
+{t:"Vitasoy: Why Did the Tax Rate Swing So Much?",o:"ACT3161 · Team 6",d:"2026",c:["Data & Finance"],tags:["Tax analysis","Effective tax rate","Multi-jurisdiction"],pdf:"ACT3161 Team_6.pdf",
+s:"We worked out why Vitasoy’s effective tax rate jumped from 56.84% to 10.54% to 24.11%.",
+ch:"Over three years Vitasoy’s effective tax rate went from 56.84% (FY22/23) to 10.54% (FY23/24) to 24.11% (FY24/25), against Hong Kong’s 16.5% statutory rate. Our team wanted to know what was behind it.",
+pr:"We followed profit as it shifted from Hong Kong (84%) toward Mainland China (68.2%, taxed at a 25% CIT rate). We looked at PRC High-Tech Enterprise R&D tax credits (HK$9.41M) and at HK$75.64M of unrecognized or written-off deferred tax losses in Australia and Singapore.",
+im:"An explanation of where the tax inefficiency came from, plus our recommendations for using tax losses at the group level."},
+{t:"Wells Fargo: When Sales Quotas Break Everything",o:"ACT3121 · Management Accounting",d:"Feb–Apr 2026",c:["Data & Finance"],tags:["Risk","Internal control","Incentives"],pdf:"act3121-wells-fargo.pdf",
+s:"How unrealistic targets turned good systems into bad behavior.",
+ch:"How does a bank end up in a cross-selling scandal? I wanted to understand it as a management accounting problem, not just a headline.",
+pr:"I traced how impossible sales quotas warped employee incentives, how that wore down internal controls, and how it led to heavy regulatory penalties and reputational damage.",
+im:"A case analysis of governance failures and incentive design that shows how a control system can fail from the inside."},
+{t:"Jellycat: How a Plush Toy Became a Collectible",o:"MKT2010 · Brand & Marketing",d:"2026",c:["Strategy & Marketing"],tags:["Brand psychology","Scarcity","Community"],pdf:"mkt2010-jellycat.pdf",
+s:"I got fascinated by why grown-ups queue for stuffed animals.",
+ch:"Jellycat sells simple plush toys, yet Gen Z and young adults treat them like collectibles. What’s going on there?",
+pr:"I looked at emotional storytelling, the psychology of drops and scarcity, the whimsical in-store experience, and the organic hype that fans build for each other.",
+im:"A brand analysis showing how story, scarcity, and community work together to make a product feel like it matters."},
+{t:"Burt’s Bees: “A Little of My Kin”",o:"MKT3020 · Marketing Campaign",d:"Nov–Dec 2026",c:["Strategy & Marketing"],tags:["Campaign","Storyboard","Pet care"],pdf:"mkt3020-burts-bees.pdf",
+s:"A campaign for a bone-shaped pet balm, built around the line “Brighter Days for Every Kin.”",
+ch:"How do you make a pet balm feel like part of the family?",
+pr:"I developed an integrated campaign for Beeswax Skin n Kin and storyboarded a 15-second commercial around the idea of “kin.”",
+im:"The campaign concept and a 15-second storyboard."}
+];
+const E=[
+{id:"id2026",t:"International Day 2026: “Welcome to Wonderland”",r:"Main Booths PIC",b:"2,000+ attendees · ¥100,000 budget",n:4,p:"./images/id2026-",
+x:"Running the main booths meant I was juggling food stalls, cultural experiences, vendors, and volunteers all at once. I coordinated vendor procurement, booth layouts, and inventory, and managed the volunteer teams. It was the most chaotic day I’ve ever loved, and it taught me how much planning it takes to make something look effortless."},
+{id:"gff",t:"Global Fiesta Frenzy",r:"Event Co-Lead · September 2026",b:"Student Centre 301",n:3,p:"./images/gff-",
+x:"This was our welcome festival for new students. My co-lead and I designed country-themed “Flight Race” stations, icebreakers, and group mentor coordination so freshmen could meet people from all over the world without it feeling forced."},
+{id:"cts",t:"Chase the Spotlight",r:"Event Director · November 2026",b:"120+ participants",n:4,p:"./images/cts-",
+x:"I merged two ideas, Last Man Running and CUHK’s Got Talent, into one event. I designed the maze riddles, country clue cards, and the cultural scoring rubrics. Then it rained. I made the call on the spot to turn the sequential rounds into simultaneous mass games, and the event carried on."},
+{id:"id2027",t:"International Day 2027: “Lost in Time, United in Culture”",r:"Lead Architect",b:"In Progress • Preparing for April 2027",n:3,p:"./images/id2027-",prog:1,
+x:"This is what I’m building right now: a 2010s retro-festival with time-lost NPC storylines, stamp-mission quests, and wearable DIY craft stations (custom Cinco de Mayo sombreros, Loy Krathong-inspired crafts). We’ll also have international food stalls and a collaboration with the CUHK (Hong Kong) ISA. The gallery below is for concept art and moodboards."}
+];
+const cats=["All","Data & Finance","Strategy & Marketing","Leadership & Ops"];let cur="All";
+
+function render(){
+ $("tabs").innerHTML="";$("grid").innerHTML="";
+ cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className="btn "+(c===cur?"pri":"");b.onclick=()=>{cur=c;render()};$("tabs").appendChild(b)});
+ P.forEach((p,i)=>{if(cur!=="All"&&!p.c.includes(cur))return;
+  const a=document.createElement("div");a.className="card p-5 flex flex-col";
+  a.innerHTML=`<p class="text-xs text-teal-700 dark:text-teal-400">${p.d}</p><h3 class="mt-1 font-semibold text-lg">${p.t}</h3><p class="text-xs text-stone-500 mt-0.5">${p.o}</p><p class="mt-3 text-sm text-stone-600 dark:text-stone-400">${p.s}</p><div class="mt-3 flex flex-wrap gap-1.5">${p.tags.map(t=>`<span class="text-xs rounded-full bg-stone-100 dark:bg-stone-800 px-2 py-0.5">${t}</span>`).join("")}</div><div class="mt-4 flex flex-wrap gap-2"><button class="btn pri" data-s="${i}">Read the story</button><button class="btn" data-p="${i}">View Project PDF / Slides</button></div>`;
+  $("grid").appendChild(a)});
+ $("grid").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>story(+b.dataset.s));
+ $("grid").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>pdf(+b.dataset.p));
+ $("isa").style.display=(cur==="All"||cur==="Leadership & Ops")?"block":"none";
+}
+function story(i){const p=P[i];$("cm").textContent=p.o+" · "+p.d;$("ct").textContent=p.t;
+ $("cb").innerHTML=[["The challenge",p.ch],["How I approached it",p.pr],["What came out of it",p.im]].map(x=>`<div><h4 class="font-semibold">${x[0]}</h4><p class="mt-1 text-stone-600 dark:text-stone-400">${x[1]}</p></div>`).join("");cs.showModal()}
+function pdf(i){const p=P[i];$("pdft").textContent=p.t;$("pdfn").textContent="Looking for ./docs/"+p.pdf+" (if nothing shows, use the button below to open your file).";
+ $("pdff").src="./docs/"+encodeURI(p.pdf);pdfm.showModal()}
+$("pdfIn").onchange=e=>{const f=e.target.files[0];if(f){$("pdff").src=URL.createObjectURL(f);$("pdfn").textContent="Showing "+f.name}};
+$("photoIn").onchange=e=>{const f=e.target.files[0];if(f){const im=$("photo");im.style.display="block";$("ph").style.display="none";im.src=URL.createObjectURL(f)}};
+
+function gallery(ev){
+ const imgs=[];for(let k=1;k<=ev.n;k++)imgs.push("./images/"+ev.id+"-"+k+".jpg");
+ const box=document.createElement("div");
+ const draw=()=>{box.innerHTML="";const g=document.createElement("div");g.className="grid grid-cols-2 sm:grid-cols-4 gap-2";
+  imgs.forEach((src,k)=>{const d=document.createElement("button");d.className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-200 dark:bg-stone-800 text-xs text-stone-500 flex items-center justify-center";
+   const im=new Image();im.src=src;im.alt=ev.t+" photo "+(k+1);im.className="w-full h-full object-cover";
+   im.onload=()=>{d.innerHTML="";d.appendChild(im);d.onclick=()=>{$("lbi").src=src;lb.showModal()}};
+   d.textContent=ev.prog?"Concept slot "+(k+1):"Photo slot "+(k+1);g.appendChild(d)});
+  box.appendChild(g);
+  const l=document.createElement("label");l.className="btn inline-block mt-3";l.textContent="Add my photos";
+  const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;inp.className="hidden";
+  inp.onchange=e=>{[...e.target.files].forEach(f=>imgs.push(URL.createObjectURL(f)));draw()};
+  l.appendChild(inp);box.appendChild(l)};
+ draw();return box}
+E.forEach(ev=>{const s=document.createElement("article");s.id=ev.id;s.className="card p-5";
+ s.innerHTML=`<h3 class="text-xl font-bold">${ev.t}</h3><p class="mt-1 text-sm text-teal-700 dark:text-teal-400">${ev.r}</p><span class="inline-block mt-2 text-xs rounded-full px-3 py-1 ${ev.prog?"bg-amber-100 text-amber-900":"bg-stone-100 dark:bg-stone-800"}">${ev.b}</span><p class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">${ev.x}</p><div class="mt-4" data-g></div>`;
+ s.querySelector("[data-g]").appendChild(gallery(ev));$("events").appendChild(s)});
+const pdfm=$("pdfm"),cs=$("cs"),lb=$("lb");
+[pdfm,cs,lb].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+lb.addEventListener("click",()=>lb.close());
+render();
+</script>
+</body>
+</html>
